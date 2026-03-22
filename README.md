@@ -1,138 +1,93 @@
+# 🎟️ Museum Ticket Bot
 
-# 🚀 Setup and Usage Instructions
-
-## 📦 Installation Guide
-
-### 1. Prerequisites
-
-- ✅ **Python 3.10.11** is required  
-  (Rasa only works with Python <= 3.10)
-
-- 💻 **Download or clone** the project directory:  
-  `SihTicketingBot`
+AI-powered chatbot for **museum ticket booking and visitor support**.
+Handles natural conversations, automates bookings, and provides real-time assistance through a simple web interface.
 
 ---
 
-### 2. Install Python 3.10.11
+# 🚀 Setup
 
-If you don't already have Python 3.10.11:
+## Requirements
 
-- Download it from:  
-  [https://www.python.org/downloads/release/python-31011/](https://www.python.org/downloads/release/python-31011/)
-
-- ✅ On Windows: **Make sure to check "Add Python to PATH"** during installation.
+* Python 3.10.x (Rasa requires ≤ 3.10)
+* Project cloned or downloaded
 
 ---
 
-### 3. Create a Virtual Environment with Python 3.10.11
+## Installation
 
-#### ➤ Option A (If `python3.10` is available in your terminal):
+### 1. Create virtual environment
 
-```bash
+```bash id="x8d2q1"
 python3.10 -m venv .venv
 ```
 
-#### ➤ Option B (Use full path to Python 3.10.11):
+### 2. Activate
 
-- **Windows:**
-  ```bash
-  "C:\Users\YourName\AppData\Local\Programs\Python\Python310\python.exe" -m venv .venv
-  ```
+**Windows**
 
-- **Mac/Linux:**
-  ```bash
-  /usr/local/bin/python3.10 -m venv .venv
-  ```
+```bash id="v2k9lm"
+.venv\Scripts\activate
+```
 
-#### ➤ Activate the environment:
+**Mac/Linux**
 
-- **Windows:**
-  ```bash
-  .venv\Scripts\activate
-  ```
+```bash id="q7z4np"
+source .venv/bin/activate
+```
 
-- **Mac/Linux:**
-  ```bash
-  source .venv/bin/activate
-  ```
+### 3. Verify Python
 
-#### ✅ Confirm Python Version:
-
-```bash
+```bash id="n3c5yt"
 python --version
 ```
 
-Output should be:
+Expected:
 
-```plaintext
-Python 3.10.11
+```id="b6w8as"
+Python 3.10.x
 ```
 
 ---
 
-### 4. Install Dependencies
+## Install dependencies
 
-Run the following command:
-
-```bash
+```bash id="p0r4vk"
 pip install -r requirements.txt
 ```
 
-This installs all required libraries including:
-- rasa
-- datetime
-- dateparser
-- word2number
-- rapidfuzz
-- pytz
-- fuzzywuzzy
-- pyspellchecker  
-...and more.
-
 ---
 
-## 🤖 Running the Bot
+# ▶️ Run
 
-### 5. Start the Action Server
+## 1. Start action server
 
-In the same terminal:
-
-```bash
+```bash id="k1m7sx"
 cd mainBot
 rasa run actions
 ```
 
-You should see:
+## 2. Start Rasa server (new terminal)
 
-```plaintext
-Action endpoint is up and running on http://0.0.0.0:5055
-```
-
----
-
-### 6. Start the Rasa Server
-
-Open a **new terminal**, activate the environment again, then run:
-
-```bash
-cd SihTicketingBot/mainBot
+```bash id="d5u2hb"
+cd mainBot
 rasa run -m models --enable-api --cors "*" --debug
 ```
 
-This runs the Rasa backend with API and frontend support.
+## 3. Start frontend
 
----
-
-### 7. Run the Chatbot Frontend
-
-1. Go to the `Chatbot-Widget` folder:
-   ```bash
-   cd ../../Chatbot-Widget
-   ```
-
-2. Open `index.html` in a browser by double-clicking it or right-click → **Open with browser**.
-
----
-
-🎉 All set! Your chatbot is now live and ready to chat.
+```bash id="z9t6qe"
+cd ../Chatbot-Widget
 ```
+
+Open `index.html` in your browser.
+
+---
+
+## Result
+
+Chatbot runs locally with:
+
+* Rasa backend
+* Action server
+* Web UI
